@@ -56,7 +56,7 @@
       <h2>数据流概览</h2>
       <ol>
         <li>动作数据在 iPhone 或 Apple Watch 端侧处理，用于计数，不保存原始传感器数据。</li>
-        <li>训练记录写入本机的 <code>sessions.json</code>。</li>
+        <li>训练记录保存在本机。</li>
         <li>仅通过 WatchConnectivity 在已配对设备间合并，不上传 iCloud 或开发者服务器。</li>
         <li>只有你授权并开启「写入健康数据」时，训练才会写入 Apple「健康」。</li>
       </ol>
@@ -73,7 +73,7 @@
       <h3>2. 训练记录</h3>
       <ul>
         <li><strong>字段：</strong>开始与结束时间、次数、时长、估算活动消耗、记录来源（手表/手机）、手动修正、目标次数、体重设置（如填写）、记录修改时间与演示数据标记。</li>
-        <li><strong>本地存储：</strong>每台设备分别保存在 <code>Application Support/SitUp/sessions.json</code>。</li>
+        <li><strong>保存方式：</strong>训练记录保存在你的设备上，不会上传到 iCloud 或开发者的服务器。</li>
         <li><strong>设备间同步：</strong>仅通过 WatchConnectivity 在已配对的 iPhone 与 Apple Watch 间同步；不会上传到 iCloud 或开发者的服务器。</li>
         <li><strong>上传范围：</strong>数据不会离开你的设备与已配对设备，开发者无法访问。</li>
       </ul>
@@ -85,10 +85,10 @@
         <li><strong>归属：</strong>这些数据保留在 Apple HealthKit 中，受你的系统权限设置与 Apple 的隐私政策约束；本 App 不会把它们复制到外部服务器。你可以随时在 iOS「设置 → 隐私与安全性 → 健康」中撤销授权。</li>
       </ul>
 
-      <h3>4. 设置与组件快照</h3>
+      <h3>4. 设置与小组件数据</h3>
       <ul>
         <li><strong>设置：</strong>每日目标、灵敏度、震动、健康写入开关、体重等，保存在本地，并通过 WatchConnectivity 在已配对设备间同步。</li>
-        <li><strong>组件快照：</strong>App Group 中只保存今日次数、目标进度等少量数据，供主屏小组件与表盘组件读取，不上传。</li>
+        <li><strong>小组件数据：</strong>小组件与表盘只读取今日次数、目标进度等少量数据，不上传。</li>
       </ul>
 
       <h3>5. 我们不收集的信息</h3>
@@ -141,7 +141,7 @@
       <h2>Data flow at a glance</h2>
       <ol>
         <li>Motion data is processed on the iPhone or Apple Watch for counting; raw sensor data is not stored.</li>
-        <li>Workouts are written to the local <code>sessions.json</code> file.</li>
+        <li>Workouts are stored on your device.</li>
         <li>Records merge only between paired devices over WatchConnectivity — never through iCloud or developer servers.</li>
         <li>Workouts go to Apple Health only when you allow it and enable “Save to Health”.</li>
       </ol>
@@ -158,7 +158,7 @@
       <h3>2. Workout records</h3>
       <ul>
         <li><strong>Fields:</strong> start and end time, reps, duration, estimated active energy, source (watch or phone), manual corrections, goal reps, body weight if provided, last-modified time and a demo-data flag.</li>
-        <li><strong>Local storage:</strong> each device keeps its own copy in <code>Application Support/SitUp/sessions.json</code>.</li>
+        <li><strong>Storage:</strong> each device keeps its workout records on the device; nothing goes to iCloud or the developer's servers.</li>
         <li><strong>Device sync:</strong> only between a paired iPhone and Apple Watch over WatchConnectivity; nothing goes to iCloud or the developer's servers.</li>
         <li><strong>Upload scope:</strong> data never leaves your devices and the paired device, and the developer cannot access it.</li>
       </ul>
@@ -170,10 +170,10 @@
         <li><strong>Ownership:</strong> that data lives in Apple HealthKit under your system permissions and Apple's privacy policy; the App does not copy it to any external server. You can revoke access at any time in iOS Settings → Privacy & Security → Health.</li>
       </ul>
 
-      <h3>4. Settings and widget snapshots</h3>
+      <h3>4. Settings and widget data</h3>
       <ul>
         <li><strong>Settings:</strong> daily goal, sensitivity, haptics, Health write switch and body weight are stored locally and synced to the paired device over WatchConnectivity.</li>
-        <li><strong>Widget snapshots:</strong> the App Group stores only small values such as today's reps and goal progress for the Home Screen widget and watch complications. They are never uploaded.</li>
+        <li><strong>Widget data:</strong> widgets and complications read only small values such as today's reps and goal progress. They are never uploaded.</li>
       </ul>
 
       <h3>5. What the App does not collect</h3>
