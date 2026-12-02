@@ -82,4 +82,5 @@
 ## 联系我们
 
 - 反馈渠道：[GitHub Issues](https://github.com/buguanhu/sports-time/issues)
+- 邮箱：<th_person_dev@qq.com>
 - 隐私相关请求（访问、更正、删除等）请通过上述渠道提交。请勿在公开 Issue 中直接贴出敏感数据；可以先提交一个标题含「隐私请求」的 Issue，开发者会回复并协商私密沟通方式。
