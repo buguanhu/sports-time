@@ -6,15 +6,15 @@
   <meta name="description" content="随练 Anyworkout（App Store：随练-仰卧起坐 / Anyworkout-situp）隐私政策：数据收集、本地存储、设备同步、健康权限与删除方式。">
   <title>隐私政策 · 随练 Anyworkout</title>
   <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="assets/style.css?v=3">
-  <script src="assets/site.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=4">
+  <script src="assets/site.js?v=4" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="随练 Anyworkout 首页">
         <img src="icon.png" alt="随练 Anyworkout 应用图标">
-        <span>随练 · Anyworkout<small>iPhone + Apple Watch</small></span>
+        <span>随练 · Anyworkout<small>iPhone + Apple Watch + iPad</small></span>
       </a>
       <button class="nav-toggle" type="button" aria-label="打开导航" aria-controls="site-nav" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -41,17 +41,25 @@
       </div>
       <h1><span class="zh-only">隐私政策</span><span class="en-only">Privacy Policy</span></h1>
       <p class="lede">
-        <span class="zh-only">「随练 · Anyworkout」（App Store 名称：随练-仰卧起坐；英文区名称：Anyworkout-situp；包括 iPhone App、Apple Watch App、主屏小组件与表盘组件，以下合称“本 App”）由 GitHub 用户 <code>buguanhu</code> 提供。本政策说明本 App 如何处理你的信息。</span>
-        <span class="en-only">“Anyworkout” (App Store name: Anyworkout-situp; Simplified Chinese name: 随练-仰卧起坐; together with its iPhone app, Apple Watch app, Home Screen widgets and watch complications, the “App”) is provided by the GitHub user <code>buguanhu</code>. This policy explains how the App handles your information.</span>
+        <span class="zh-only">「随练 · Anyworkout」（App Store 名称：随练-仰卧起坐；英文区名称：Anyworkout-situp；包括 iPhone App、Apple Watch App、iPad 版、主屏小组件与表盘组件，以下合称“本 App”）由 GitHub 用户 <code>buguanhu</code> 提供。本政策说明本 App 如何处理你的信息。</span>
+        <span class="en-only">“Anyworkout” (App Store name: Anyworkout-situp; Simplified Chinese name: 随练-仰卧起坐; together with its iPhone, Apple Watch and iPad apps, Home Screen widgets and watch complications, the “App”) is provided by the GitHub user <code>buguanhu</code>. This policy explains how the App handles your information.</span>
       </p>
       <div class="update-note">
         <span><span class="zh-only">生效日期：</span><span class="en-only">Effective: </span><b><span class="zh-only">2026 年 11 月 27 日</span><span class="en-only">November 27, 2026</span></b></span>
-        <span><span class="zh-only">更新日期：</span><span class="en-only">Updated: </span><b><span class="zh-only">2026 年 11 月 30 日</span><span class="en-only">November 30, 2026</span></b></span>
+        <span><span class="zh-only">更新日期：</span><span class="en-only">Updated: </span><b><span class="zh-only">2026 年 12 月 2 日</span><span class="en-only">December 2, 2026</span></b></span>
       </div>
     </div>
 
     <article class="article" data-lang-block="zh">
       <div class="callout"><strong>一句话总结：</strong>本 App 没有账号系统，没有自建服务器，不投放广告，也不接入第三方统计或崩溃上报。训练数据在你的设备上生成和处理；只有在已配对的 iPhone 与 Apple Watch 之间通过 WatchConnectivity 同步，或在你主动授权后写入 Apple「健康」App。数据不会上传到 iCloud 或开发者的服务器，开发者无法访问。</div>
+
+      <h2>数据流概览</h2>
+      <ol>
+        <li>动作数据在 iPhone 或 Apple Watch 端侧处理，用于计数，不保存原始传感器数据。</li>
+        <li>训练记录写入本机的 <code>sessions.json</code>。</li>
+        <li>仅通过 WatchConnectivity 在已配对设备间合并，不上传 iCloud 或开发者服务器。</li>
+        <li>只有你授权并开启「写入健康数据」时，训练才会写入 Apple「健康」。</li>
+      </ol>
 
       <h2>我们处理的信息</h2>
 
@@ -125,11 +133,18 @@
         <li>反馈渠道：<a href="https://github.com/buguanhu/sports-time/issues" target="_blank" rel="noreferrer">GitHub Issues</a></li>
         <li>隐私相关请求（访问、更正、删除等）请通过上述渠道提交。请勿在公开 Issue 中直接贴出敏感数据；可以先提交一个标题含「隐私请求」的 Issue，开发者会回复并协商私密沟通方式。</li>
       </ul>
-      <p><a href="https://github.com/buguanhu/sports-time/blob/main/docs/PRIVACY.md" target="_blank" rel="noreferrer">查看 Markdown 原文 →</a></p>
     </article>
 
     <article class="article" data-lang-block="en">
       <div class="callout"><strong>In one sentence:</strong> The App has no accounts, no servers of its own, no ads, and no third-party analytics or crash reporting. Workout data is created and processed on your devices; it only syncs between a paired iPhone and Apple Watch over WatchConnectivity, or goes to Apple Health when you explicitly allow it. Nothing is uploaded to iCloud or to the developer's servers, and the developer cannot access it.</div>
+
+      <h2>Data flow at a glance</h2>
+      <ol>
+        <li>Motion data is processed on the iPhone or Apple Watch for counting; raw sensor data is not stored.</li>
+        <li>Workouts are written to the local <code>sessions.json</code> file.</li>
+        <li>Records merge only between paired devices over WatchConnectivity — never through iCloud or developer servers.</li>
+        <li>Workouts go to Apple Health only when you allow it and enable “Save to Health”.</li>
+      </ol>
 
       <h2>Information the App processes</h2>
 
@@ -203,7 +218,6 @@
         <li>Feedback: <a href="https://github.com/buguanhu/sports-time/issues" target="_blank" rel="noreferrer">GitHub Issues</a></li>
         <li>For privacy requests (access, correction, deletion), use the same channel. Please do not post sensitive data publicly; open an issue titled “Privacy request” and the developer will arrange a private conversation.</li>
       </ul>
-      <p><a href="https://github.com/buguanhu/sports-time/blob/main/docs/PRIVACY.md" target="_blank" rel="noreferrer">Read the Markdown source →</a></p>
     </article>
   </main>
 

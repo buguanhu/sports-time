@@ -3,18 +3,18 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="随练 Anyworkout（App Store：随练-仰卧起坐 / Anyworkout-situp）开发者支持：问题反馈模板、签名配置、计数不准、设备同步与小组件常见问题。">
+  <meta name="description" content="随练 Anyworkout（App Store：随练-仰卧起坐 / Anyworkout-situp）开发者支持：功能说明、计数原理、同步、健康权限、签名配置与常见问题。">
   <title>开发者支持 · 随练 Anyworkout</title>
   <link rel="icon" href="icon.png">
-  <link rel="stylesheet" href="assets/style.css?v=3">
-  <script src="assets/site.js?v=3" defer></script>
+  <link rel="stylesheet" href="assets/style.css?v=4">
+  <script src="assets/site.js?v=4" defer></script>
 </head>
 <body>
   <header class="site-header">
     <div class="container header-inner">
       <a class="brand" href="index.html" aria-label="随练 Anyworkout 首页">
         <img src="icon.png" alt="随练 Anyworkout 应用图标">
-        <span>随练 · Anyworkout<small>iPhone + Apple Watch</small></span>
+        <span>随练 · Anyworkout<small>iPhone + Apple Watch + iPad</small></span>
       </a>
       <button class="nav-toggle" type="button" aria-label="打开导航" aria-controls="site-nav" aria-expanded="false">
         <span></span><span></span><span></span>
@@ -41,26 +41,76 @@
       </div>
       <h1><span class="zh-only">开发者支持</span><span class="en-only">Support</span></h1>
       <p class="lede">
-        <span class="zh-only">感谢使用「随练 · Anyworkout」。这是一个开源的个人项目，支持以 GitHub Issues 为主。先看常见问题，再按模板反馈，能更快得到帮助。</span>
-        <span class="en-only">Thanks for using Anyworkout. It's an open-source side project supported mainly through GitHub Issues. Check the FAQ first, then use the template below for a faster answer.</span>
+        <span class="zh-only">感谢使用「随练 · Anyworkout」。本页集中说明功能、计数原理、同步、健康权限、签名配置和常见问题，所有内容都在本页，不需要跳转到其他文档。</span>
+        <span class="en-only">Thanks for using Anyworkout. This page covers features, rep detection, sync, Health permissions, signing setup and troubleshooting — all in one place.</span>
       </p>
       <div class="button-row" style="margin-top: 24px;">
         <a class="btn btn-primary" href="https://github.com/buguanhu/sports-time/issues" target="_blank" rel="noreferrer"><span class="zh-only">提交 Issue</span><span class="en-only">Open an issue</span> ↗</a>
-        <a class="btn btn-ghost" href="https://github.com/buguanhu/sports-time/blob/main/README.md" target="_blank" rel="noreferrer"><span class="zh-only">阅读 README</span><span class="en-only">Read the README</span> ↗</a>
+        <a class="btn btn-ghost zh-only" href="#faq">查看常见问题</a>
+        <a class="btn btn-ghost en-only" href="#faq-en">View the FAQ</a>
       </div>
     </div>
 
     <article class="article" data-lang-block="zh">
-      <h2>获取帮助</h2>
+      <h2 id="guide">功能与使用说明</h2>
+
+      <h3>两种计数方式</h3>
+      <ul>
+        <li><strong>Apple Watch：</strong>把手表戴紧，先躺好再点「开始」。每完成一次动作会震动反馈；在底部稍作停顿，识别会更稳定。</li>
+        <li><strong>iPhone：</strong>把手机平放在胸口，利用重力方向变化识别动作；也可以在结束后手动修正次数。</li>
+      </ul>
+
+      <h3>计数原理</h3>
+      <p>动作识别不依赖手表的佩戴方向，核心流程如下：</p>
       <ol>
-        <li>先阅读 <a href="https://github.com/buguanhu/sports-time/blob/main/README.md" target="_blank" rel="noreferrer">README</a>，尤其是「运行环境与签名能力」「已知限制」「计数原理」章节。</li>
+        <li>开始训练时记录初始重力方向，之后每个采样点计算相对倾斜角。</li>
+        <li>用最近 8 秒的最大倾斜角和最近 1.5 秒的最小倾斜角计算动作幅度，并归一化到 0…1。</li>
+        <li>幅度到达 78% 视为「顶部」，回落到 22% 视为「底部」，只统计完整的上下摆动。</li>
+        <li>过滤条件包括：幅度超过阈值（默认约 24°，可在设置中调整灵敏度）、底部停留至少 280ms、相邻计数至少间隔 1.15 秒，以及上升段出现足够的手腕角速度。</li>
+        <li>保存前可在总结或记录页手动加减修正次数。</li>
+      </ol>
+
+      <h3>训练与总结</h3>
+      <ul>
+        <li>训练中显示次数、目标进度、用时、心率和活动消耗；Apple Watch 使用 HKWorkoutSession 保持训练期间活跃。</li>
+        <li>结束后展示目标达成、时长、节奏与消耗；可以选择写入 Apple「健康」，也可以在设置中关闭「写入健康数据」。</li>
+        <li>演示数据不会写入健康 App，也不会同步到另一台设备。</li>
+      </ul>
+
+      <h3>同步与本地数据</h3>
+      <ul>
+        <li>每台设备把训练记录保存在本机的 <code>Application Support/SitUp/sessions.json</code>。</li>
+        <li>iPhone 与 Apple Watch 靠近且连接可用时，通过 WatchConnectivity 自动同步；目标、灵敏度、震动等设置也会同步。</li>
+        <li>记录按 <code>id</code> 去重，并用 <code>modifiedAt</code> 决定最新版本，重复数据会幂等合并。</li>
+        <li>设备分开时记录先保存在本机，回到附近后自动合并；数据不会上传到 iCloud 或开发者服务器。</li>
+        <li><strong>删除限制：</strong>同步采用合并方式，逐条删除或按范围批量删除，都不会自动清除另一台设备已有的副本。请在每台设备上分别删除。</li>
+      </ul>
+
+      <h3>健康数据</h3>
+      <ul>
+        <li>读取训练期间的心率与活动能量，用于实时展示训练强度；写入训练记录需要单独授权。</li>
+        <li>健康授权与「写入健康数据」开关分开控制；关闭写入时，训练只保存在 App 内。</li>
+        <li>可以随时在 iOS「设置 → 隐私与安全性 → 健康」中撤销权限。</li>
+      </ul>
+
+      <h3>小组件、表盘与 iPad</h3>
+      <ul>
+        <li>iPhone 主屏小组件支持小尺寸和中尺寸，展示今日次数、目标进度、连续天数与本周累计。</li>
+        <li>Apple Watch 表盘组件支持圆形、矩形和行内三种样式；Apple 不允许第三方替换整个表盘。</li>
+        <li>组件只读取 App Group 中的轻量快照，不解析完整历史；未签名模拟器中可能显示占位数据。</li>
+        <li>App 提供 iPhone、Apple Watch 与 iPad 布局，界面随系统语言显示简体中文或英文。</li>
+      </ul>
+
+      <h2 id="help">获取帮助</h2>
+      <ol>
+        <li>先阅读本页的「功能与使用说明」和「常见问题」。</li>
         <li>到 <a href="https://github.com/buguanhu/sports-time/issues" target="_blank" rel="noreferrer">GitHub Issues</a> 搜索是否已有相同问题。</li>
         <li>没有找到答案时，新建一个 Issue，并按下方模板填写信息。</li>
       </ol>
 
       <h3>问题反馈模板</h3>
       <pre><code>【问题类型】Bug / 功能建议 / 使用咨询
-【设备与系统】例如 iPhone 18 Pro, iOS 18.0；Apple Watch 46mm, watchOS 11.0
+【设备与系统】例如 iPhone 18 Pro, iOS 18.0；Apple Watch 46mm, watchOS 11.0；iPad Pro 13, iPadOS 18.0
 【App 版本 / 构建方式】例如 Xcode 27 模拟器构建，或已签名真机构建
 【复现步骤】
 1.
@@ -72,58 +122,135 @@
 【授权状态】HealthKit / 运动与健身权限是否已开启</code></pre>
       <p>提供设备型号、系统版本和复现步骤能显著加快定位速度。对于计数不准的问题，最好同时说明佩戴方式（手表松紧、手腕位置）和灵敏度设置。</p>
 
-      <h2>常见问题</h2>
+      <h2 id="faq">常见问题</h2>
       <div class="faq">
         <details open>
           <summary>真机运行失败，提示签名或能力错误</summary>
-          <div class="answer"><p>在 Xcode 中给 <code>SitUp</code>、<code>SitUpWatch</code>、<code>SitUpWidgets</code>、<code>SitUpWatchWidgets</code> 四个 Target 选择同一个 Team，并开启 HealthKit 与 App Groups。若修改了 Bundle ID 或 App Group ID，需要同步修改 entitlements、<code>WidgetShared/WidgetSnapshot.swift</code> 以及 <code>SitUpWatch-Info.plist</code>。具体步骤见 README。</p></div>
+          <div class="answer">
+            <ol>
+              <li>在 Xcode 中给 <code>SitUp</code>、<code>SitUpWatch</code>、<code>SitUpWidgets</code>、<code>SitUpWatchWidgets</code> 四个 Target 选择同一个 Team。</li>
+              <li>为 iPhone 与 Watch 开启 HealthKit；为四个 Target 开启 App Groups，并使用同一个组，默认是 <code>group.com.tanhai.situp</code>。</li>
+              <li>如果 App Group 已被占用，需要同时修改四份 entitlements 和 <code>WidgetShared/WidgetSnapshot.swift</code> 中的 <code>appGroupID</code>。</li>
+              <li>如果修改 Bundle ID，还要同步修改两个 Widget 扩展的 Bundle ID，以及 <code>SitUpWatch-Info.plist</code> 中的 <code>WKCompanionAppBundleIdentifier</code>。</li>
+              <li>清理构建目录（Product → Clean Build Folder），删除设备上的旧 App 后重新运行。</li>
+            </ol>
+            <p>当前版本不需要 iCloud 键值存储能力。</p>
+          </div>
         </details>
         <details>
           <summary>计数不准或漏计</summary>
-          <div class="answer"><p>先躺好再点「开始」，手表戴紧，底部稍作停顿。在设置中调整灵敏度；动作识别原理见 README 的「计数原理」章节。</p><p>计数结束后可在总结/记录页手动加减修正次数。</p></div>
+          <div class="answer">
+            <p>先躺好再点「开始」，手表戴紧，底部停顿约半秒。识别依赖倾斜角范围、78% / 22% 阈值、底部停留 280ms、计数间隔 1.15 秒和腕部角速度等条件。</p>
+            <p>在设置中调整灵敏度：降低阈值可减少漏计，提高阈值可减少误计。结束后仍可在总结或记录页手动加减修正次数。</p>
+          </div>
         </details>
         <details>
           <summary>记录没有同步到 iPhone</summary>
-          <div class="answer"><p>iPhone 与 Watch 在彼此靠近且连接可用时通过 WatchConnectivity 同步；设备分开时记录先保存在本机，回到附近后会自动合并。删除记录不会自动删除另一台设备上的副本，请在每台设备上分别删除。</p></div>
+          <div class="answer">
+            <p>iPhone 与 Watch 在彼此靠近且连接可用时通过 WatchConnectivity 同步；设备分开时记录先保存在本机，回到附近后会自动合并。</p>
+            <p>当前版本不使用 iCloud，因此两台设备相距较远时不会跨网络同步。删除记录也不会自动删除另一台设备上的副本，请在每台设备上分别删除。</p>
+          </div>
         </details>
         <details>
           <summary>小组件或表盘组件显示占位数据</summary>
-          <div class="answer"><p>组件依赖 App Group 读取快照。未签名模拟器中 App Group 权限不生效，需要真机签名后验证；同时确认小组件/表盘已经正确添加到主屏或表盘。</p></div>
+          <div class="answer">
+            <p>组件依赖 App Group 读取快照。未签名模拟器中 App Group 权限不生效，需要真机签名后验证；同时确认小组件或表盘组件已经正确添加到主屏或表盘。</p>
+          </div>
         </details>
         <details>
           <summary>为什么不能写入「健康」App</summary>
-          <div class="answer"><p>确认 iOS「设置 → 隐私与安全性 → 健康」中已授予本 App 写入权限，并在 App 设置页完成健康授权、打开「写入健康数据」。演示数据不会写入健康 App，也不会同步到另一台设备。</p></div>
+          <div class="answer">
+            <p>确认 iOS「设置 → 隐私与安全性 → 健康」中已授予本 App 写入权限，并在 App 设置页完成健康授权、打开「写入健康数据」。</p>
+            <p>演示数据不会写入健康 App，也不会同步到另一台设备。</p>
+          </div>
         </details>
         <details>
           <summary>删除的训练会不会从另一台设备消失</summary>
-          <div class="answer"><p>当前同步逻辑是“合并”，逐条删除或按范围批量删除，都不会自动清除另一台设备已有的副本。请在每台设备上分别删除；已写入「健康」App 的记录需要在「健康」App 中单独删除。详见 <a href="privacy.html">隐私政策</a>。</p></div>
+          <div class="answer">
+            <p>当前同步逻辑是「合并」，逐条删除或按范围批量删除，都不会自动清除另一台设备已有的副本。请在每台设备上分别删除。</p>
+            <p>已写入「健康」App 的记录需要在「健康」App 中单独删除。更多数据说明见 <a href="privacy.html">隐私政策</a>。</p>
+          </div>
+        </details>
+        <details>
+          <summary>数据会上传吗？支持哪些语言和设备？</summary>
+          <div class="answer">
+            <p>训练数据只保存在本机，并通过 WatchConnectivity 在已配对设备间同步，不会上传到 iCloud 或开发者服务器。</p>
+            <p>界面支持简体中文与英文，跟随系统语言显示「随练」或「Anyworkout」；提供 iPhone、Apple Watch 与 iPad 布局。</p>
+          </div>
         </details>
       </div>
 
       <h2>功能建议与代码贡献</h2>
       <ul>
         <li>功能建议：在 Issue 中描述使用场景和期望行为，而不只是结论。</li>
-        <li>Pull Request 欢迎提交。修改 Swift 文件后，可按 README 中的说明用 <code>python3 Tools/gen_project.py</code> 重新生成 Xcode 工程；提交前请运行单元测试。</li>
+        <li>Pull Request 欢迎提交。修改 Swift 文件后，用 <code>python3 Tools/gen_project.py</code> 重新生成 Xcode 工程；提交前请运行单元测试。</li>
         <li>隐私或安全问题：不要公开贴出敏感数据。可以提交一个标题含「隐私/安全」的 Issue，说明大致情况，开发者会回复并协商私密沟通方式。</li>
       </ul>
 
       <h2>响应说明</h2>
       <p>本项目由个人在业余时间维护，没有固定的支持 SLA。开发者会尽力定期查看 Issue，但复杂问题可能无法立即回复。对于影响数据安全的严重问题，请优先在 Issue 标题中标注「安全」，以便优先处理。</p>
-
-      <p><a href="https://github.com/buguanhu/sports-time/blob/main/docs/SUPPORT.md" target="_blank" rel="noreferrer">查看 Markdown 原文 →</a></p>
     </article>
 
     <article class="article" data-lang-block="en">
-      <h2>Getting help</h2>
+      <h2 id="guide-en">Features and usage</h2>
+
+      <h3>Two ways to count</h3>
+      <ul>
+        <li><strong>Apple Watch:</strong> wear the watch snugly, lie down, then tap Start. Each completed rep triggers a haptic tap; pausing briefly at the bottom makes detection steadier.</li>
+        <li><strong>iPhone:</strong> place the phone flat on your chest and let changes in gravity direction drive the count. You can also correct the count afterwards.</li>
+      </ul>
+
+      <h3>How rep detection works</h3>
+      <p>Detection does not depend on how the watch is oriented. The core flow is:</p>
       <ol>
-        <li>Read the <a href="https://github.com/buguanhu/sports-time/blob/main/README.md" target="_blank" rel="noreferrer">README</a> first, especially the signing, known-limitations and rep-detection sections.</li>
+        <li>Record the initial gravity direction when the workout starts, then compute a relative tilt angle for each sample.</li>
+        <li>Use the largest tilt over the last 8 seconds and the smallest tilt over the last 1.5 seconds to derive a normalized range from 0 to 1.</li>
+        <li>A range at 78% is treated as the top; falling back to 22% is treated as the bottom. Only complete swings are counted.</li>
+        <li>Filters include an amplitude threshold (about 24° by default, adjustable via sensitivity), at least 280 ms at the bottom, at least 1.15 s between reps, and enough wrist angular velocity during the upward phase.</li>
+        <li>Before saving, you can add or subtract reps on the summary or detail screen.</li>
+      </ol>
+
+      <h3>Workout and summary</h3>
+      <ul>
+        <li>During a workout the app shows reps, goal progress, elapsed time, heart rate and active energy. Apple Watch keeps the session active with HKWorkoutSession.</li>
+        <li>Afterwards you see goal completion, duration, pace and energy. Saving to Apple Health is optional and can be turned off with “Save to Health” in Settings.</li>
+        <li>Demo data is never written to Health and never syncs to the other device.</li>
+      </ul>
+
+      <h3>Sync and local data</h3>
+      <ul>
+        <li>Each device stores workouts locally in <code>Application Support/SitUp/sessions.json</code>.</li>
+        <li>When iPhone and Apple Watch are near each other and connected, WatchConnectivity syncs automatically. Goals, sensitivity, haptics and other settings sync too.</li>
+        <li>Records are deduplicated by <code>id</code>, with <code>modifiedAt</code> deciding the newest version; repeated data is merged idempotently.</li>
+        <li>While the devices are apart, records stay local and merge when they are reunited. Nothing is uploaded to iCloud or the developer's servers.</li>
+        <li><strong>Deletion limitation:</strong> syncing merges records, so deleting one record or a range does not remove copies already on the other device. Delete on each device.</li>
+      </ul>
+
+      <h3>Health data</h3>
+      <ul>
+        <li>Heart rate and active energy are read during a workout to show live intensity. Saving a workout requires separate write permission.</li>
+        <li>Health authorization and the “Save to Health” switch are independent. With saving off, workouts stay inside the app.</li>
+        <li>You can revoke access at any time in iOS Settings → Privacy &amp; Security → Health.</li>
+      </ul>
+
+      <h3>Widgets, complications and iPad</h3>
+      <ul>
+        <li>The iPhone Home Screen widget comes in small and medium sizes, showing today's reps, goal progress, streak and weekly total.</li>
+        <li>Apple Watch complications support circular, rectangular and inline styles. Apple does not allow third-party apps to replace the entire watch face.</li>
+        <li>Widgets read only a small App Group snapshot, not the full history. An unsigned simulator may show placeholder data.</li>
+        <li>The app offers iPhone, Apple Watch and iPad layouts, and follows your system language for Simplified Chinese or English.</li>
+      </ul>
+
+      <h2 id="help-en">Getting help</h2>
+      <ol>
+        <li>Read “Features and usage” and the FAQ on this page first.</li>
         <li>Search <a href="https://github.com/buguanhu/sports-time/issues" target="_blank" rel="noreferrer">GitHub Issues</a> for the same problem.</li>
         <li>If nothing matches, open a new issue and fill in the template below.</li>
       </ol>
 
       <h3>Issue template</h3>
       <pre><code>[Type] Bug / Feature request / Usage question
-[Device &amp; OS] e.g. iPhone 18 Pro, iOS 18.0; Apple Watch 46mm, watchOS 11.0
+[Device &amp; OS] e.g. iPhone 18 Pro, iOS 18.0; Apple Watch 46mm, watchOS 11.0; iPad Pro 13, iPadOS 18.0
 [App version / build] e.g. Xcode 27 simulator build, or signed device build
 [Steps to reproduce]
 1.
@@ -135,45 +262,73 @@
 [Permissions] Are HealthKit and Motion &amp; Fitness allowed?</code></pre>
       <p>Device model, OS version and reproduction steps make a big difference. For miscounted reps, also mention how you wore the watch and your sensitivity setting.</p>
 
-      <h2>FAQ</h2>
+      <h2 id="faq-en">FAQ</h2>
       <div class="faq">
         <details open>
           <summary>Running on a device fails with a signing or capability error</summary>
-          <div class="answer"><p>In Xcode, select the same Team for all four targets — <code>SitUp</code>, <code>SitUpWatch</code>, <code>SitUpWidgets</code>, <code>SitUpWatchWidgets</code> — and enable HealthKit and App Groups. If you change the bundle identifier or App Group ID, update the entitlements, <code>WidgetShared/WidgetSnapshot.swift</code> and <code>SitUpWatch-Info.plist</code> as well. See the README for details.</p></div>
+          <div class="answer">
+            <ol>
+              <li>In Xcode, select the same Team for all four targets: <code>SitUp</code>, <code>SitUpWatch</code>, <code>SitUpWidgets</code> and <code>SitUpWatchWidgets</code>.</li>
+              <li>Enable HealthKit for iPhone and Watch, and App Groups for all four targets using the same group — <code>group.com.tanhai.situp</code> by default.</li>
+              <li>If that App Group is already taken, update all four entitlements and <code>appGroupID</code> in <code>WidgetShared/WidgetSnapshot.swift</code>.</li>
+              <li>If you change the bundle identifier, also update both widget bundle identifiers and <code>WKCompanionAppBundleIdentifier</code> in <code>SitUpWatch-Info.plist</code>.</li>
+              <li>Clean the build folder (Product → Clean Build Folder), remove the old app from the device, then run again.</li>
+            </ol>
+            <p>The current release does not require iCloud key-value storage.</p>
+          </div>
         </details>
         <details>
           <summary>Reps are inaccurate or missed</summary>
-          <div class="answer"><p>Lie down before tapping Start, wear the watch snugly, and pause briefly at the bottom. Adjust sensitivity in Settings; the detection logic is described in the README.</p><p>You can always correct the count on the summary or detail screen.</p></div>
+          <div class="answer">
+            <p>Lie down before tapping Start, wear the watch snugly, and pause briefly at the bottom. Detection uses tilt range, 78% / 22% thresholds, a 280 ms bottom pause, a 1.15 s minimum interval and wrist angular velocity.</p>
+            <p>Adjust sensitivity in Settings: a lower threshold reduces missed reps, a higher threshold reduces false counts. You can still correct the count on the summary or detail screen.</p>
+          </div>
         </details>
         <details>
           <summary>Workouts don't reach my iPhone</summary>
-          <div class="answer"><p>iPhone and Watch sync over WatchConnectivity when they are near each other and connected. While apart, records stay on the watch and merge later. Deleting a record doesn't delete the copy on the other device — delete on each device.</p></div>
+          <div class="answer">
+            <p>iPhone and Watch sync over WatchConnectivity when they are near each other and connected. While apart, records stay local and merge when reunited.</p>
+            <p>The current release does not use iCloud, so there is no cross-network sync. Deleting a record also does not remove the copy on the other device — delete on each device.</p>
+          </div>
         </details>
         <details>
           <summary>Widgets or complications show placeholder data</summary>
-          <div class="answer"><p>Widgets read a snapshot from the App Group. App Group access doesn't work in an unsigned simulator build, so verify on a signed device; also make sure the widget or complication is actually added to the Home Screen or watch face.</p></div>
+          <div class="answer">
+            <p>Widgets read a snapshot from the App Group. App Group access does not work in an unsigned simulator build, so verify on a signed device; also make sure the widget or complication is actually added to the Home Screen or watch face.</p>
+          </div>
         </details>
         <details>
           <summary>Why can't the App save to Health?</summary>
-          <div class="answer"><p>Check that the App has write access in iOS Settings → Privacy &amp; Security → Health, and that you completed health authorization and enabled “Save to Health” in the App's settings. Demo data is never written to Health and never syncs to the other device.</p></div>
+          <div class="answer">
+            <p>Check that the App has write access in iOS Settings → Privacy &amp; Security → Health, and that you completed health authorization and enabled “Save to Health” in the App's settings.</p>
+            <p>Demo data is never written to Health and never syncs to the other device.</p>
+          </div>
         </details>
         <details>
           <summary>Does deleting a workout remove it from the other device?</summary>
-          <div class="answer"><p>Syncing merges records, so deleting one by one or by range won't clear copies that already exist on the other device. Delete on each device; workouts already in the Health app must be removed there. See the <a href="privacy.html">privacy policy</a>.</p></div>
+          <div class="answer">
+            <p>Syncing merges records, so deleting one by one or by range will not clear copies that already exist on the other device. Delete on each device.</p>
+            <p>Workouts already in the Health app must be removed there. See the <a href="privacy.html">privacy policy</a> for more on data handling.</p>
+          </div>
+        </details>
+        <details>
+          <summary>Is data uploaded? Which languages and devices are supported?</summary>
+          <div class="answer">
+            <p>Workout data stays on your devices and syncs between a paired iPhone and Apple Watch over WatchConnectivity. Nothing is uploaded to iCloud or the developer's servers.</p>
+            <p>The interface supports Simplified Chinese and English, follows your system language, and shows the app as 随练 or Anyworkout. iPhone, Apple Watch and iPad layouts are included.</p>
+          </div>
         </details>
       </div>
 
       <h2>Feature requests and contributions</h2>
       <ul>
         <li>Feature requests: describe the use case and expected behaviour, not just the conclusion.</li>
-        <li>Pull requests are welcome. After changing Swift files you can regenerate the Xcode project with <code>python3 Tools/gen_project.py</code> as described in the README; run the unit tests before submitting.</li>
+        <li>Pull requests are welcome. After changing Swift files, regenerate the Xcode project with <code>python3 Tools/gen_project.py</code>; run the unit tests before submitting.</li>
         <li>Privacy or security issues: don't post sensitive data publicly. Open an issue titled “Privacy/Security”, describe it in general terms, and the developer will arrange a private channel.</li>
       </ul>
 
       <h2>Response times</h2>
       <p>This project is maintained by one person in their spare time with no fixed SLA. Issues are reviewed regularly, but complex reports may take a while. For anything that could affect data safety, put “Security” in the issue title so it's prioritised.</p>
-
-      <p><a href="https://github.com/buguanhu/sports-time/blob/main/docs/SUPPORT.md" target="_blank" rel="noreferrer">Read the Markdown source →</a></p>
     </article>
   </main>
 

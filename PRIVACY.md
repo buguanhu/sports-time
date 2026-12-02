@@ -3,13 +3,20 @@
 > 双语版本见 [privacy.html](privacy.html)。
 
 **生效日期：**2026 年 11 月 27 日  
-**更新日期：**2026 年 11 月 30 日
+**更新日期：**2026 年 12 月 2 日
 
-「随练 · Anyworkout」（App Store 名称：随练-仰卧起坐 / Anyworkout-situp；包括 iPhone App、Apple Watch App、iPhone 主屏小组件与 Apple Watch 表盘组件，以下合称“本 App”）由 GitHub 用户 `buguanhu`（以下简称“开发者”）提供。本政策说明本 App 如何处理你的信息。
+「随练 · Anyworkout」（App Store 名称：随练-仰卧起坐 / Anyworkout-situp；包括 iPhone App、Apple Watch App、iPad 版、iPhone 主屏小组件与 Apple Watch 表盘组件，以下合称“本 App”）由 GitHub 用户 `buguanhu`（以下简称“开发者”）提供。本政策说明本 App 如何处理你的信息。
 
 ## 一句话总结
 
 本 App 没有账号系统，没有自建服务器，不投放广告，也不接入第三方统计或崩溃上报。训练数据在你的设备上生成和处理；只有在已配对的 iPhone 与 Apple Watch 之间通过 WatchConnectivity 同步，或在你主动授权后写入 Apple「健康」App。数据不会上传到 iCloud 或开发者的服务器，开发者无法访问。
+
+## 数据流概览
+
+1. 动作数据在 iPhone 或 Apple Watch 端侧处理，用于计数，不保存原始传感器数据。
+2. 训练记录写入本机的 `sessions.json`。
+3. 仅通过 WatchConnectivity 在已配对设备间合并，不上传 iCloud 或开发者服务器。
+4. 只有你授权并开启「写入健康数据」时，训练才会写入 Apple「健康」。
 
 ## 我们处理的信息
 
