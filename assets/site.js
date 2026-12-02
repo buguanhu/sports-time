@@ -23,12 +23,12 @@ const PAGE_META = {
   },
   "support.html": {
     zh: {
-      title: "开发者支持 · 随练 Anyworkout",
-      description: "随练 Anyworkout（App Store：随练-仰卧起坐 / Anyworkout-situp）开发者支持：问题反馈模板、签名配置、计数不准、设备同步与小组件常见问题。"
+      title: "帮助与支持 · 随练 Anyworkout",
+      description: "随练 Anyworkout（App Store：随练-仰卧起坐 / Anyworkout-situp）帮助与支持：快速上手、计数说明、记录同步、健康 App、小组件和常见问题。"
     },
     en: {
-      title: "Developer Support · Anyworkout",
-      description: "Anyworkout support: issue template, signing setup, counting accuracy, device sync and widget troubleshooting."
+      title: "Help & support · Anyworkout",
+      description: "Anyworkout help and support: getting started, counting, records and sync, Health, widgets and common questions."
     }
   }
 };
