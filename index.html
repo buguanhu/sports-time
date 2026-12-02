@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="zh-CN" data-lang="zh">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="随练 Anyworkout（App Store：随练-仰卧起坐 / Anyworkout-situp）：iPhone 与 Apple Watch 双端自动计数训练应用。抬腕即用，数据留在本机。">
+  <title>随练 · Anyworkout — 每一次起身，都算数</title>
+  <link rel="icon" href="icon.png">
+  <link rel="stylesheet" href="assets/style.css?v=3">
+  <script src="assets/site.js?v=3" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="随练 Anyworkout 首页">
+        <img src="icon.png" alt="随练 Anyworkout 应用图标">
+        <span>随练 · Anyworkout<small>iPhone + Apple Watch + iPad</small></span>
+      </a>
+      <button class="nav-toggle" type="button" aria-label="打开导航" aria-controls="site-nav" aria-expanded="false">
+        <span></span><span></span><span></span>
+      </button>
+      <nav class="site-nav" id="site-nav" aria-label="主导航">
+        <a href="#features"><span class="zh-only">功能</span><span class="en-only">Features</span></a>
+        <a href="#screenshots"><span class="zh-only">预览</span><span class="en-only">Screenshots</span></a>
+        <a href="#privacy"><span class="zh-only">隐私</span><span class="en-only">Privacy</span></a>
+        <a href="support.html"><span class="zh-only">开发者支持</span><span class="en-only">Support</span></a>
+        <a class="nav-cta" href="https://github.com/buguanhu/sports-time" target="_blank" rel="noreferrer">GitHub ↗</a>
+        <div class="lang-switch" role="group" aria-label="语言 / Language">
+          <button class="lang-btn" type="button" data-set-lang="zh" aria-pressed="true">中文</button>
+          <button class="lang-btn" type="button" data-set-lang="en" aria-pressed="false">EN</button>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow zh-only">每一次都算数</span>
+          <span class="eyebrow en-only">Count every rep</span>
+          <h1>
+            <span class="zh-only">每一次起身，<br><span class="gradient-text">都算数。</span></span>
+            <span class="en-only">Every rep<br><span class="gradient-text">counts.</span></span>
+          </h1>
+          <p class="zh-only">手表负责抬腕计数、震动反馈与实时心率，手机负责今日进度、周趋势与历史记录。双端自动同步，数据默认只留在你自己的设备上。</p>
+          <p class="en-only">Your watch counts reps, vibrates on each rep and shows live heart rate. Your iPhone tracks today, weekly trends and history. Devices sync automatically, and your data stays on your own devices.</p>
+          <div class="button-row">
+            <a class="btn btn-primary" href="privacy.html"><span class="zh-only">查看隐私政策</span><span class="en-only">Privacy policy</span> <span aria-hidden="true">→</span></a>
+            <a class="btn btn-ghost" href="support.html"><span class="zh-only">开发者支持</span><span class="en-only">Developer support</span></a>
+          </div>
+        </div>
+        <div class="hero-visual">
+          <div class="device-stack">
+            <img class="phone zh-only" src="screenshots/iphone-dashboard.png" alt="iPhone 今日训练仪表盘，显示目标进度环与连续天数">
+            <img class="phone en-only" src="screenshots/en/iphone-today.png" alt="iPhone today dashboard with goal ring and streak">
+            <img class="watch zh-only" src="screenshots/watch-running.png" alt="Apple Watch 实时计数页面">
+            <img class="watch en-only" src="screenshots/en/watch-live.png" alt="Apple Watch live rep counting screen">
+          </div>
+        </div>
+      </div>
+
+      <div class="container">
+        <div class="stats">
+          <div class="stat"><strong>42</strong><span><span class="zh-only">个单元测试</span><span class="en-only">unit tests</span></span></div>
+          <div class="stat"><strong>5</strong><span><span class="zh-only">个 App / 扩展 Target</span><span class="en-only">app &amp; extension targets</span></span></div>
+          <div class="stat"><strong>0</strong><span><span class="zh-only">个自建服务器</span><span class="en-only">own servers</span></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="features">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Features</span>
+          <h2>
+            <span class="zh-only">为训练而生，细节都到位</span>
+            <span class="en-only">Built for every workout, down to the details</span>
+          </h2>
+          <p class="zh-only">从抬腕开始到训练结束，计数、反馈、记录与同步形成完整闭环。</p>
+          <p class="en-only">From the first wrist raise to the final summary, counting, feedback, history and sync just work together.</p>
+        </div>
+        <div class="grid feature-grid">
+          <article class="card">
+            <div class="icon" aria-hidden="true">01</div>
+            <h3><span class="zh-only">抬腕即计</span><span class="en-only">Wrist-first counting</span></h3>
+            <p class="zh-only">CoreMotion 识别仰卧起坐，每完成一次震动反馈；结束前可手动加减修正次数。</p>
+            <p class="en-only">CoreMotion recognizes sit-ups with a haptic tap for each rep. Correct the count before saving.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">02</div>
+            <h3><span class="zh-only">实时强度</span><span class="en-only">Live intensity</span></h3>
+            <p class="zh-only">训练中展示心率与活动消耗，HKWorkoutSession 保持活跃；结束后可写入「健康」，也可在设置中关闭写入。</p>
+            <p class="en-only">Live heart rate and active energy during the workout. HKWorkoutSession stays active; saving to Health is optional.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">03</div>
+            <h3><span class="zh-only">双端同步</span><span class="en-only">Two-device sync</span></h3>
+            <p class="zh-only">WatchConnectivity 自动同步，按 UUID 幂等合并；设备分开时记录先保存在本机。</p>
+            <p class="en-only">WatchConnectivity syncs with UUID-based idempotent merges. When apart, records stay local until reunited.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">04</div>
+            <h3><span class="zh-only">健康写入可控</span><span class="en-only">Health writing under control</span></h3>
+            <p class="zh-only">健康授权与「写入健康数据」分开控制；关闭写入时训练只保存在 App 内。</p>
+            <p class="en-only">Health authorization and the “Save to Health” switch are separate. Turn saving off and workouts stay in the app.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">05</div>
+            <h3><span class="zh-only">小组件与表盘</span><span class="en-only">Widgets &amp; complications</span></h3>
+            <p class="zh-only">iPhone 主屏小组件与 Apple Watch 表盘 complications，只读取轻量快照，刷新开销低。</p>
+            <p class="en-only">Home Screen widgets and watch complications read a tiny snapshot, so refreshes stay cheap.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">06</div>
+            <h3><span class="zh-only">勋章墙（下个版本）</span><span class="en-only">Achievements (next version)</span></h3>
+            <p class="zh-only">30 枚固定勋章与每月动态挑战，按本地训练历史自动解锁；当前版本暂隐藏。</p>
+            <p class="en-only">30 fixed medals plus a dynamic monthly challenge, unlocked from local history. Hidden in the current release.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">07</div>
+            <h3><span class="zh-only">中英双语</span><span class="en-only">Bilingual interface</span></h3>
+            <p class="zh-only">界面随系统语言显示「随练」或「Anyworkout」，简体和英文文案完整对应。</p>
+            <p class="en-only">The app follows your system language — 随练 in Simplified Chinese, Anyworkout in English.</p>
+          </article>
+          <article class="card">
+            <div class="icon" aria-hidden="true">08</div>
+            <h3><span class="zh-only">隐私优先</span><span class="en-only">Privacy first</span></h3>
+            <p class="zh-only">没有账号、广告、统计或崩溃上报；传感器数据在设备端处理，不上传开发者服务器。</p>
+            <p class="en-only">No accounts, ads, analytics or crash reporting. Sensor data is processed on device and never uploaded.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="screenshots">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Screenshots</span>
+          <h2>
+            <span class="zh-only">iPhone 与 Watch，一目了然</span>
+            <span class="en-only">iPhone and Watch, at a glance</span>
+          </h2>
+          <p class="zh-only">真实界面截图，覆盖今日、计数、记录、勋章墙（下个版本）与小组件预览。</p>
+          <p class="en-only">Real screens covering today, counting, history, achievements (next version) and widgets.</p>
+        </div>
+        <div class="grid gallery">
+          <figure class="zh-only"><img src="screenshots/iphone-dashboard.png" alt="iPhone 今日仪表盘" loading="lazy"><figcaption>iPhone · 今日</figcaption></figure>
+          <figure class="zh-only"><img src="screenshots/iphone-counter.png" alt="iPhone 实时计数" loading="lazy"><figcaption>iPhone · 实时计数</figcaption></figure>
+          <figure class="zh-only"><img src="screenshots/iphone-history.png" alt="iPhone 训练记录" loading="lazy"><figcaption>iPhone · 训练记录</figcaption></figure>
+          <figure class="zh-only"><img src="screenshots/iphone-achievements.png" alt="iPhone 勋章墙，月度挑战置顶" loading="lazy"><figcaption>iPhone · 勋章墙（下个版本）</figcaption></figure>
+          <figure class="zh-only"><img src="screenshots/iphone-achievement-detail.png" alt="iPhone 月度挑战勋章详情" loading="lazy"><figcaption>iPhone · 勋章详情（下个版本）</figcaption></figure>
+          <figure class="watch zh-only"><img src="screenshots/watch-idle.png" alt="Apple Watch 准备页面" loading="lazy"><figcaption>Watch · 准备</figcaption></figure>
+          <figure class="watch zh-only"><img src="screenshots/watch-running.png" alt="Apple Watch 计数中" loading="lazy"><figcaption>Watch · 计数中</figcaption></figure>
+          <figure class="watch zh-only"><img src="screenshots/watch-summary.png" alt="Apple Watch 训练总结" loading="lazy"><figcaption>Watch · 总结</figcaption></figure>
+
+          <figure class="en-only"><img src="screenshots/en/iphone-today.png" alt="iPhone today dashboard" loading="lazy"><figcaption>iPhone · Today</figcaption></figure>
+          <figure class="en-only"><img src="screenshots/en/iphone-counter.png" alt="iPhone live counting" loading="lazy"><figcaption>iPhone · Counting</figcaption></figure>
+          <figure class="en-only"><img src="screenshots/en/iphone-history.png" alt="iPhone workout history" loading="lazy"><figcaption>iPhone · History</figcaption></figure>
+          <figure class="watch en-only"><img src="screenshots/en/watch-ready.png" alt="Apple Watch ready screen" loading="lazy"><figcaption>Watch · Ready</figcaption></figure>
+          <figure class="watch en-only"><img src="screenshots/en/watch-live.png" alt="Apple Watch live counting" loading="lazy"><figcaption>Watch · Counting</figcaption></figure>
+          <figure class="watch en-only"><img src="screenshots/en/watch-summary.png" alt="Apple Watch workout summary" loading="lazy"><figcaption>Watch · Summary</figcaption></figure>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="privacy">
+      <div class="container">
+        <div class="section-head">
+          <span class="section-kicker">Privacy &amp; Support</span>
+          <h2>
+            <span class="zh-only">用得放心，遇到问题也有去处</span>
+            <span class="en-only">Use it with confidence, get help when you need it</span>
+          </h2>
+        </div>
+        <div class="grid split">
+          <article class="card info-panel">
+            <h3><span class="zh-only">隐私政策</span><span class="en-only">Privacy policy</span></h3>
+            <p class="zh-only">数据如何产生、存储、同步与删除，写得清清楚楚。</p>
+            <p class="en-only">Exactly how data is created, stored, synced and deleted.</p>
+            <ul class="bullet-list zh-only">
+              <li>原始传感器数据只在设备端处理，不保存为文件也不上传</li>
+              <li>训练记录保存在本机，并在 iPhone 与 Apple Watch 之间同步</li>
+              <li>HealthKit 需要你授权，权限可随时在系统设置中撤销</li>
+              <li>没有账号、广告 SDK、第三方统计或崩溃上报</li>
+            </ul>
+            <ul class="bullet-list en-only">
+              <li>Raw sensor data is processed on device, never saved or uploaded</li>
+              <li>Workouts stay local and sync only between paired iPhone and Apple Watch</li>
+              <li>HealthKit needs your permission and can be revoked in system settings</li>
+              <li>No accounts, ad SDKs, third-party analytics or crash reporting</li>
+            </ul>
+            <a class="btn btn-primary" href="privacy.html"><span class="zh-only">阅读完整隐私政策</span><span class="en-only">Read the full policy</span> <span aria-hidden="true">→</span></a>
+          </article>
+          <article class="card info-panel">
+            <h3><span class="zh-only">开发者支持</span><span class="en-only">Developer support</span></h3>
+            <p class="zh-only">签名配置、计数不准、同步异常？先看常见问题，再按模板反馈。</p>
+            <p class="en-only">Signing, miscounts or sync issues? Check the FAQ, then report with the template.</p>
+            <ul class="bullet-list zh-only">
+              <li>四个 Target 的 Team、HealthKit 与 App Group 配置</li>
+              <li>提高计数稳定性的佩戴与灵敏度建议</li>
+              <li>记录未同步、小组件占位数据等常见现象说明</li>
+              <li>通过 GitHub Issues 提交 Bug、功能建议与隐私请求</li>
+            </ul>
+            <ul class="bullet-list en-only">
+              <li>Team, HealthKit and App Group setup for all four targets</li>
+              <li>Wearing tips and sensitivity settings for steadier counting</li>
+              <li>Explanations for unsynced records and widget placeholders</li>
+              <li>Report bugs, ideas and privacy requests through GitHub Issues</li>
+            </ul>
+            <a class="btn btn-ghost" href="support.html"><span class="zh-only">前往开发者支持</span><span class="en-only">Go to support</span> <span aria-hidden="true">→</span></a>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>© 2026 buguanhu · 随练 Anyworkout</span>
+      <div class="footer-links">
+        <a href="index.html"><span class="zh-only">首页</span><span class="en-only">Home</span></a>
+        <a href="privacy.html"><span class="zh-only">隐私政策</span><span class="en-only">Privacy</span></a>
+        <a href="support.html"><span class="zh-only">开发者支持</span><span class="en-only">Support</span></a>
+        <a href="https://github.com/buguanhu/sports-time" target="_blank" rel="noreferrer">GitHub</a>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>
